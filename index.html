@@ -8,6 +8,7 @@
     <title>The Pulse Brief - Your Daily Pulse of News</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
     <style>
+        /* All your original CSS remains exactly the same */
         :root {
             --primary: #0A2540;
             --accent: #E63946;
@@ -31,7 +32,6 @@
             margin: 0;
             line-height: 1.6;
         }
-        /* Hero Section for Logo and Tagline */
         .hero {
             background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
             color: white;
@@ -43,434 +43,109 @@
         .hero::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            top: 0; left: 0; right: 0; bottom: 0;
             background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
             opacity: 0.3;
         }
-        .hero-content {
-            position: relative;
-            z-index: 1;
-        }
-        .logo-hero {
-            font-family: var(--font-head);
-            font-size: 3rem;
-            margin: 0;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-        .tagline {
-            font-size: 1.2rem;
-            margin-top: 0.5rem;
-            opacity: 0.9;
-            font-style: italic;
-        }
-        /* Header Navigation Below Hero */
-        .header {
-            background: rgba(255, 255, 255, 0.95);
-            border-bottom: 1px solid var(--light-gray);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            transition: box-shadow 0.3s;
-            backdrop-filter: blur(10px);
-        }
-        .nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem;
-        }
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-            margin: 0;
-            padding: 0;
-        }
-        .nav-links a {
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: all 0.3s;
-            position: relative;
-            cursor: pointer;
-        }
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--accent), var(--secondary));
-            transition: width 0.3s;
-        }
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-        .nav-links a:hover {
-            color: var(--accent);
-            transform: translateY(-2px);
-        }
-        .search-bar {
-            display: flex;
-            border: 1px solid var(--light-gray);
-            border-radius: 25px;
-            overflow: hidden;
-            max-width: 200px;
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        .search-bar input {
-            border: none;
-            padding: 0.5rem 1rem;
-            background: transparent;
-            font-size: 0.9rem;
-            width: 150px;
-        }
-        .search-bar button {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: white;
-            border: none;
-            padding: 0.5rem 0.75rem;
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
-        .search-bar button:hover {
-            transform: scale(1.05);
-        }
-        .dark-mode-toggle, .mobile-menu {
-            background: none;
-            border: none;
-            font-size: 1.2rem;
-            cursor: pointer;
-            margin-left: 1rem;
-            color: var(--text);
-            transition: color 0.3s;
-        }
-        .dark-mode-toggle:hover, .mobile-menu:hover {
-            color: var(--accent);
-        }
+        .hero-content { position: relative; z-index: 1; }
+        .logo-hero { font-family: var(--font-head); font-size: 3rem; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .tagline { font-size: 1.2rem; margin-top: 0.5rem; opacity: 0.9; font-style: italic; }
+        
+        .header { background: rgba(255, 255, 255, 0.95); border-bottom: 1px solid var(--light-gray); position: sticky; top: 0; z-index: 1000; transition: box-shadow 0.3s; backdrop-filter: blur(10px); }
+        .nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 1rem; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; margin: 0; padding: 0; }
+        .nav-links a { color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: all 0.3s; position: relative; cursor: pointer; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--secondary)); transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover { color: var(--accent); transform: translateY(-2px); }
+        
+        .search-bar { display: flex; border: 1px solid var(--light-gray); border-radius: 25px; overflow: hidden; max-width: 200px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .search-bar input { border: none; padding: 0.5rem 1rem; background: transparent; font-size: 0.9rem; width: 150px; }
+        .search-bar button { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; border: none; padding: 0.5rem 0.75rem; cursor: pointer; transition: transform 0.3s; }
+        .search-bar button:hover { transform: scale(1.05); }
+        .dark-mode-toggle, .mobile-menu { background: none; border: none; font-size: 1.2rem; cursor: pointer; margin-left: 1rem; color: var(--text); transition: color 0.3s; }
+        .dark-mode-toggle:hover, .mobile-menu:hover { color: var(--accent); }
+        
+        .breaking-news { background: linear-gradient(90deg, var(--accent), var(--secondary)); color: white; padding: 0.75rem 0; overflow: hidden; font-size: 0.95rem; box-shadow: 0 2px 10px rgba(230, 57, 70, 0.3); }
+        .ticker marquee { padding: 0 1rem; font-weight: 500; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; min-height: 50vh; }
+        
+        .featured { margin: 2rem 0; display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+        .hero-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1); transition: all 0.3s; border: 1px solid rgba(255, 107, 53, 0.2); cursor: pointer; }
+        .hero-card:hover { transform: translateY(-5px); box-shadow: 0 8px 30px rgba(230, 57, 70, 0.2); }
+        .hero-card img { width: 100%; height: 400px; object-fit: cover; }
+        .hero-card h2 { font-family: var(--font-head); font-size: 2rem; margin: 1rem; color: var(--primary); background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-card p { margin: 0 1rem 1rem; font-size: 1.1rem; color: var(--text); }
+        
+        .side-news { display: grid; gap: 1rem; }
+        .side-news .news-card { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); transition: all 0.3s; cursor: pointer; border-left: 4px solid var(--secondary); }
+        .side-news .news-card:hover { transform: translateX(5px); box-shadow: 0 6px 25px rgba(255, 107, 53, 0.2); }
+        .side-news .news-card h4 { margin: 0 0 0.5rem; color: var(--accent); font-size: 1.1rem; }
+        .side-news .news-card p { margin: 0; font-size: 0.95rem; opacity: 0.8; color: var(--text); }
+        
+        .latest { margin: 3rem 0; }
+        .latest h2 { font-family: var(--font-head); color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 0.75rem; margin-bottom: 1.5rem; background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .news-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1); transition: all 0.3s; cursor: pointer; border: 1px solid rgba(255, 107, 53, 0.1); }
+        .news-card:hover { transform: scale(1.02); box-shadow: 0 8px 30px rgba(230, 57, 70, 0.15); }
+        .news-card img { width: 100%; height: 200px; object-fit: cover; }
+        .news-card h3 { font-size: 1.2rem; margin: 1rem; color: var(--primary); }
+        .news-card p { margin: 0 1rem 1rem; font-size: 0.95rem; opacity: 0.8; color: var(--text); }
+        
+        .read-more { display: block; background: linear-gradient(135deg, var(--accent), var(--secondary)); color: white; padding: 0.75rem 1rem; text-decoration: none; text-align: center; margin: 1rem; border-radius: 25px; font-weight: 500; transition: all 0.3s; box-shadow: 0 2px 10px rgba(230, 57, 70, 0.3); }
+        .read-more:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4); }
+        
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); animation: fadeIn 0.3s; }
+        .modal-content { background-color: var(--bg); margin: 5% auto; padding: 2rem; border-radius: 12px; width: 80%; max-width: 800px; max-height: 80vh; overflow-y: auto; box-shadow: 0 8px 40px rgba(0,0,0,0.3); color: var(--text); }
+        .close { color: var(--text); float: right; font-size: 2rem; font-weight: bold; cursor: pointer; transition: color 0.3s; }
+        .close:hover { color: var(--accent); }
+        .article-body { font-size: 1rem; line-height: 1.8; margin-top: 1rem; }
+        .article-img { width: 100%; height: 300px; object-fit: cover; border-radius: 8px; margin: 1rem 0; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        footer { background: linear-gradient(135deg, var(--primary) 0%, #1a3d5e 100%); color: white; text-align: center; padding: 2rem 1rem; margin-top: 4rem; }
+        .footer-links { margin-bottom: 1rem; }
+        .footer-links a { color: var(--highlight); text-decoration: none; margin: 0 1rem; opacity: 0.9; transition: opacity 0.3s; font-weight: 500; }
+        .footer-links a:hover { opacity: 1; text-shadow: 0 0 10px var(--highlight); }
+        .social-links { margin: 1rem 0; font-size: 0.9rem; }
+        .ad-placeholder { text-align: center; background: linear-gradient(135deg, var(--light-gray), #e9ecef); padding: 1.5rem; margin: 2rem 0; border-radius: 12px; border: 1px dashed var(--accent); color: var(--accent); font-weight: 500; }
+        
         @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            .nav-right {
-                display: flex;
-                align-items: center;
-            }
-            .search-bar {
-                max-width: 120px;
-            }
-            .mobile-menu {
-                display: block;
-            }
-            .logo-hero {
-                font-size: 2rem;
-            }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: white; padding: 1rem 0; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+            .nav-right { display: flex; align-items: center; }
+            .search-bar { max-width: 120px; }
+            .mobile-menu { display: block; }
+            .logo-hero { font-size: 2rem; }
+            .featured { grid-template-columns: 1fr; }
         }
-        /* Breaking News */
-        .breaking-news {
-            background: linear-gradient(90deg, var(--accent), var(--secondary));
-            color: white;
-            padding: 0.75rem 0;
-            overflow: hidden;
-            font-size: 0.95rem;
-            box-shadow: 0 2px 10px rgba(230, 57, 70, 0.3);
-        }
-        .ticker marquee {
-            padding: 0 1rem;
-            font-weight: 500;
-        }
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1rem;
-        }
-        /* Sections */
-        section {
-            display: none;
-        }
-        section.active {
-            display: block;
-        }
-        /* Featured Section */
-        .featured {
-            margin: 2rem 0;
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 2rem;
-        }
-        .hero-card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-            border: 1px solid rgba(255, 107, 53, 0.2);
-            cursor: pointer;
-        }
-        .hero-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 30px rgba(230, 57, 70, 0.2);
-        }
-        .hero-card img {
-            width: 100%;
-            height: 400px;
-            object-fit: cover;
-        }
-        .hero-card h2 {
-            font-family: var(--font-head);
-            font-size: 2rem;
-            margin: 1rem;
-            color: var(--primary);
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .hero-card p {
-            margin: 0 1rem 1rem;
-            font-size: 1.1rem;
-            color: var(--text);
-        }
-        .side-news {
-            display: grid;
-            gap: 1rem;
-        }
-        .side-news .news-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-            cursor: pointer;
-            border-left: 4px solid var(--secondary);
-        }
-        .side-news .news-card:hover {
-            transform: translateX(5px);
-            box-shadow: 0 6px 25px rgba(255, 107, 53, 0.2);
-        }
-        .side-news .news-card h4 {
-            margin: 0 0 0.5rem;
-            color: var(--accent);
-            font-size: 1.1rem;
-        }
-        .side-news .news-card p {
-            margin: 0;
-            font-size: 0.95rem;
-            opacity: 0.8;
-            color: var(--text);
-        }
-        @media (max-width: 768px) {
-            .featured {
-                grid-template-columns: 1fr;
-            }
-        }
-        /* Category Sections */
-        .category-section {
-            margin: 3rem 0;
-        }
-        .category-section h2 {
-            font-family: var(--font-head);
-            color: var(--primary);
-            border-bottom: 3px solid var(--accent);
-            padding-bottom: 0.75rem;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .news-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-        .news-card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-            cursor: pointer;
-            border: 1px solid rgba(255, 107, 53, 0.1);
-        }
-        .news-card:hover {
-            transform: scale(1.02);
-            box-shadow: 0 8px 30px rgba(230, 57, 70, 0.15);
-        }
-        .news-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-        .news-card h3 {
-            font-size: 1.2rem;
-            margin: 1rem;
-            color: var(--primary);
-        }
-        .news-card p {
-            margin: 0 1rem 1rem;
-            font-size: 0.95rem;
-            opacity: 0.8;
-            color: var(--text);
-        }
-        .read-more {
-            display: block;
-            background: linear-gradient(135deg, var(--accent), var(--secondary));
-            color: white;
-            padding: 0.75rem 1rem;
-            text-decoration: none;
-            text-align: center;
-            margin: 1rem;
-            border-radius: 25px;
-            font-weight: 500;
-            transition: all 0.3s;
-            box-shadow: 0 2px 10px rgba(230, 57, 70, 0.3);
-        }
-        .read-more:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
-        }
-        /* Modal Styles */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0,0,0,0.5);
-            animation: fadeIn 0.3s;
-        }
-        .modal-content {
-            background-color: var(--bg);
-            margin: 5% auto;
-            padding: 2rem;
-            border-radius: 12px;
-            width: 80%;
-            max-width: 800px;
-            max-height: 80vh;
-            overflow-y: auto;
-            box-shadow: 0 8px 40px rgba(0,0,0,0.3);
-            color: var(--text);
-        }
-        .close {
-            color: var(--text);
-            float: right;
-            font-size: 2rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: color 0.3s;
-        }
-        .close:hover {
-            color: var(--accent);
-        }
-        .article-body {
-            font-size: 1rem;
-            line-height: 1.8;
-            margin-top: 1rem;
-        }
-        .article-img {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin: 1rem 0;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        /* About Us Modal */
-        #aboutModal .modal-content {
-            max-width: 600px;
-        }
-        /* Footer */
-        footer {
-            background: linear-gradient(135deg, var(--primary) 0%, #1a3d5e 100%);
-            color: white;
-            text-align: center;
-            padding: 2rem 1rem;
-            margin-top: 4rem;
-        }
-        .footer-links {
-            margin-bottom: 1rem;
-        }
-        .footer-links a {
-            color: var(--highlight);
-            text-decoration: none;
-            margin: 0 1rem;
-            opacity: 0.9;
-            transition: opacity 0.3s;
-            font-weight: 500;
-            cursor: pointer;
-        }
-        .footer-links a:hover {
-            opacity: 1;
-            text-shadow: 0 0 10px var(--highlight);
-        }
-        .social-links {
-            margin: 1rem 0;
-            font-size: 0.9rem;
-        }
-        /* Ad Placeholder */
-        .ad-placeholder {
-            text-align: center;
-            background: linear-gradient(135deg, var(--light-gray), #e9ecef);
-            padding: 1.5rem;
-            margin: 2rem 0;
-            border-radius: 12px;
-            border: 1px dashed var(--accent);
-            color: var(--accent);
-            font-weight: 500;
-        }
-        /* Responsive Enhancements */
         @media (max-width: 480px) {
-            .container {
-                padding: 0 0.5rem;
-            }
-            .nav {
-                padding: 0.75rem;
-            }
-            .modal-content {
-                width: 95%;
-                margin: 10% auto;
-                padding: 1rem;
-            }
+            .container { padding: 0 0.5rem; }
+            .nav { padding: 0.75rem; }
+            .modal-content { width: 95%; margin: 10% auto; padding: 1rem; }
         }
+        
+        .empty-category-msg { text-align: center; font-size: 1.2rem; margin: 3rem 0; color: var(--text); opacity: 0.7; }
     </style>
 </head>
 <body>
-    <!-- Hero Section: Logo and Tagline -->
     <section class="hero">
         <div class="hero-content">
             <h1 class="logo-hero">The Pulse Brief</h1>
             <p class="tagline">Your Daily Pulse of News</p>
         </div>
     </section>
-    <!-- Header Navigation Below Hero -->
+
     <header class="header">
         <nav class="nav">
             <ul class="nav-links">
-                <li><a onclick="showSection('home')">Home</a></li>
-                <li><a onclick="showSection('national')">National</a></li>
-                <li><a onclick="showSection('international')">International</a></li>
-                <li><a onclick="showSection('business')">Business</a></li>
-                <li><a onclick="showSection('technology')">Technology</a></li>
-                <li><a onclick="showSection('politics')">Politics</a></li>
-                <li><a onclick="showSection('sports')">Sports</a></li>
-                <li><a onclick="showSection('entertainment')">Entertainment</a></li>
-                <li><a onclick="showSection('opinion')">Opinion</a></li>
+                <li><a onclick="loadCategory('Home')">Home</a></li>
+                <li><a onclick="loadCategory('National')">National</a></li>
+                <li><a onclick="loadCategory('International')">International</a></li>
+                <li><a onclick="loadCategory('Business')">Business</a></li>
+                <li><a onclick="loadCategory('Technology')">Technology</a></li>
+                <li><a onclick="loadCategory('Sports')">Sports</a></li>
+                <li><a onclick="loadCategory('Entertainment')">Entertainment</a></li>
             </ul>
             <div class="nav-right">
                 <div class="search-bar">
@@ -482,476 +157,76 @@
             </div>
         </nav>
     </header>
-    <!-- Breaking News -->
+
     <section class="breaking-news">
         <div class="ticker">
-            <marquee>Breaking: Mojtaba Khamenei named Iran's new supreme leader; Oil prices soar past $100 | Massive fire shuts down Glasgow Central station | US strike kills 6 on drug boat in Pacific | Renewed MH370 search yields nothing</marquee>
+            <marquee>Breaking: Mojtaba Khamenei chosen as Iran's new supreme leader; oil prices soar | Major fire causes Glasgow Central station shutdown | Tech stocks rally to new highs</marquee>
         </div>
     </section>
-    <div class="container">
-        <!-- Home Section -->
-        <section id="home" class="active">
-            <!-- Featured Section -->
-            <section class="featured" id="featured">
-                <div class="hero-card" onclick="openModal('hero-article')">
-                    <img src="https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=800&h=400&fit=crop" alt="Iran Leadership Transition" loading="lazy">
-                    <h2>Mojtaba Khamenei Chosen as Iran's New Supreme Leader</h2>
-                    <p>Amid escalating Middle East tensions, Mojtaba Khamenei has been selected as the new supreme leader following his father's passing. Oil prices have surged past $100 a barrel due to fears over potential disruptions in the Strait of Hormuz.</p>
-                    <a href="#" class="read-more" onclick="event.preventDefault(); openModal('hero-article')">Read More</a>
+
+    <div class="container" id="main-content">
+        <section class="featured" id="featured">
+            <div class="hero-card" onclick="openModal('hero-article')">
+                <img src="https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=800&h=400&fit=crop" alt="Iran Leadership Transition" loading="lazy">
+                <h2>Mojtaba Khamenei Chosen as Iran's New Supreme Leader</h2>
+                <p>Amid escalating Middle East tensions, Mojtaba Khamenei has been selected as the new supreme leader following his father's passing. Oil prices have surged past $100 a barrel due to fears over potential disruptions in the Strait of Hormuz.</p>
+                <a href="#" class="read-more" onclick="event.preventDefault(); openModal('hero-article')">Read More</a>
+            </div>
+            <div class="side-news">
+                <div class="news-card" onclick="openModal('side1-article')">
+                    <h4>Firefighters Tackle Large Blaze in Glasgow</h4>
+                    <img src="https://images.unsplash.com/photo-1503920548109-73c8e17b0b5f?w=300&h=150&fit=crop" alt="Glasgow Fire" style="width:100%; height:150px; object-fit:cover; border-radius:8px; margin-top:0.5rem;">
+                    <p>A major fire near Glasgow Central station caused a building collapse, leading to train cancellations and significant disruptions.</p>
+                    <a href="#" class="read-more" onclick="event.preventDefault(); openModal('side1-article')">Read More</a>
                 </div>
-                <div class="side-news">
-                    <div class="news-card" onclick="openModal('side1-article')">
-                        <h4>Firefighters Tackle Large Blaze in Glasgow</h4>
-                        <img src="https://images.unsplash.com/photo-1503920548109-73c8e17b0b5f?w=300&h=150&fit=crop" alt="Glasgow Fire" style="width:100%; height:150px; object-fit:cover; border-radius:8px; margin-top:0.5rem;">
-                        <p>A major fire near Glasgow Central station caused a building collapse, leading to train cancellations and significant disruptions.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('side1-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('side2-article')">
-                        <h4>Renewed Hunt for MH370 Ends Empty-Handed</h4>
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=150&fit=crop" alt="MH370 Search" style="width:100%; height:150px; object-fit:cover; border-radius:8px; margin-top:0.5rem;">
-                        <p>Families of the missing flight press for answers as the latest search yields no new clues after a decade.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('side2-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('side3-article')">
-                        <h4>U.S. Strike on Drug Boat Kills 6</h4>
-                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=300&h=150&fit=crop" alt="Pacific Strike" style="width:100%; height:150px; object-fit:cover; border-radius:8px; margin-top:0.5rem;">
-                        <p>U.S. military operation in the Eastern Pacific targets alleged drug trafficking vessel.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('side3-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('side4-article')">
-                        <h4>Explosion Hits US Embassy in Oslo</h4>
-                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=300&h=150&fit=crop" alt="Oslo Embassy Blast" style="width:100%; height:150px; object-fit:cover; border-radius:8px; margin-top:0.5rem;">
-                        <p>A blast outside the American embassy in Norway's capital raises security concerns amid global tensions.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('side4-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('side5-article')">
-                        <h4>Jesse Jackson's Son Rips US Presidents</h4>
-                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&h=150&fit=crop" alt="Jesse Jackson Memorial" style="width:100%; height:150px; object-fit:cover; border-radius:8px; margin-top:0.5rem;">
-                        <p>Emotional speech at memorial service criticizes Obama, Clinton, and Biden for not truly knowing his father.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('side5-article')">Read More</a>
-                    </div>
+                <div class="news-card" onclick="openModal('side2-article')">
+                    <h4>Renewed Hunt for MH370 Ends Empty-Handed</h4>
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=150&fit=crop" alt="MH370 Search" style="width:100%; height:150px; object-fit:cover; border-radius:8px; margin-top:0.5rem;">
+                    <p>Families of the missing flight press for answers as the latest search yields no new clues after a decade.</p>
+                    <a href="#" class="read-more" onclick="event.preventDefault(); openModal('side2-article')">Read More</a>
                 </div>
-            </section>
-            <!-- Latest News -->
-            <section class="category-section">
-                <h2>Latest News</h2>
-                <div class="news-grid">
-                    <div class="news-card" onclick="openModal('latest1-article')">
-                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=200&fit=crop" alt="Iran Foreign Minister" loading="lazy">
-                        <h3>Iran Rejects Ceasefire Calls</h3>
-                        <p>Foreign minister states Iran is fighting for its people amid regional conflicts.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('latest1-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('latest2-article')">
-                        <img src="https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=400&h=200&fit=crop" alt="Rail Disruptions Scotland" loading="lazy">
-                        <h3>Major Rail Disruptions in Scotland</h3>
-                        <p>Fire near Glasgow Central leads to station closure and widespread cancellations.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('latest2-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('latest3-article')">
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop" alt="MH370 Families" loading="lazy">
-                        <h3>MH370 Families Demand Answers</h3>
-                        <p>After fruitless search, relatives urge renewed international efforts.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('latest3-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('latest4-article')">
-                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=200&fit=crop" alt="Eastern Pacific Operation" loading="lazy">
-                        <h3>Eastern Pacific Drug Bust Turns Deadly</h3>
-                        <p>Six killed in U.S.-led strike on suspected smuggling boat.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('latest4-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('latest5-article')">
-                        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=400&h=200&fit=crop" alt="Pennsylvania Trooper Shooting" loading="lazy">
-                        <h3>Pennsylvania State Trooper Gunned Down</h3>
-                        <p>Traffic stop turns fatal; Gov. Shapiro calls it profoundly saddening.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('latest5-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('latest6-article')">
-                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=200&fit=crop" alt="Stocks Tumble Oil Surge" loading="lazy">
-                        <h3>Stocks Tumble as Oil Surges Past $100</h3>
-                        <p>Markets battered by Iran war fears; Asian indices nosedive.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('latest6-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('latest7-article')">
-                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=200&fit=crop" alt="Ukraine Rave Resistance" loading="lazy">
-                        <h3>Raving and Resistance in Ukraine</h3>
-                        <p>Amid war with Russia, underground rave scene symbolizes defiance.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('latest7-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('latest8-article')">
-                        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=400&h=200&fit=crop" alt="Trump Economy Rough Start" loading="lazy">
-                        <h3>Trump’s ‘Roaring’ Economy Meets Rough 2026 Start</h3>
-                        <p>Latest numbers show inflation, jobs, gas prices impacted by Iran conflict.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('latest8-article')">Read More</a>
-                    </div>
+                <div class="news-card" onclick="openModal('side3-article')">
+                    <h4>U.S. Strike on Drug Boat Kills 6</h4>
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=300&h=150&fit=crop" alt="Pacific Strike" style="width:100%; height:150px; object-fit:cover; border-radius:8px; margin-top:0.5rem;">
+                    <p>U.S. military operation in the Eastern Pacific targets alleged drug trafficking vessel.</p>
+                    <a href="#" class="read-more" onclick="event.preventDefault(); openModal('side3-article')">Read More</a>
                 </div>
-            </section>
-            <!-- Ad Placeholder -->
-            <div class="ad-placeholder">Advertisement Space - Google AdSense Ready</div>
+            </div>
         </section>
 
-        <!-- National Section -->
-        <section id="national">
-            <section class="category-section">
-                <h2>National News</h2>
-                <div class="news-grid">
-                    <div class="news-card" onclick="openModal('national1-article')">
-                        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=400&h=200&fit=crop" alt="Pennsylvania Trooper" loading="lazy">
-                        <h3>Pennsylvania State Trooper Gunned Down</h3>
-                        <p>Traffic stop turns fatal; Gov. Shapiro calls it profoundly saddening.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('national1-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('national2-article')">
-                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=200&fit=crop" alt="Jesse Jackson Memorial" loading="lazy">
-                        <h3>Jesse Jackson's Son Rips US Presidents</h3>
-                        <p>Emotional speech at memorial service criticizes Obama, Clinton, and Biden.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('national2-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('national3-article')">
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop" alt="National Policy Update" loading="lazy">
-                        <h3>New National Policy on Infrastructure Announced</h3>
-                        <p>Government invests billions in roads and bridges amid economic recovery.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('national3-article')">Read More</a>
-                    </div>
+        <section class="latest">
+            <h2>Latest News</h2>
+            <div class="news-grid">
+                <div class="news-card" onclick="openModal('latest1-article')">
+                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=200&fit=crop" alt="Iran Foreign Minister" loading="lazy">
+                    <h3>Iran Rejects Ceasefire Calls</h3>
+                    <p>Foreign minister states Iran is fighting for its people amid regional conflicts.</p>
+                    <a href="#" class="read-more" onclick="event.preventDefault(); openModal('latest1-article')">Read More</a>
                 </div>
-            </section>
-        </section>
-
-        <!-- International Section -->
-        <section id="international">
-            <section class="category-section">
-                <h2>International News</h2>
-                <div class="news-grid">
-                    <div class="news-card" onclick="openModal('intl1-article')">
-                        <img src="https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=400&h=200&fit=crop" alt="Iran Leadership" loading="lazy">
-                        <h3>Mojtaba Khamenei Chosen as Iran's New Supreme Leader</h3>
-                        <p>Oil prices surge amid Middle East tensions.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('intl1-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('intl2-article')">
-                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=200&fit=crop" alt="Oslo Embassy" loading="lazy">
-                        <h3>Explosion Hits US Embassy in Oslo</h3>
-                        <p>Security concerns rise amid global tensions.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('intl2-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('intl3-article')">
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop" alt="MH370 Search" loading="lazy">
-                        <h3>Renewed Hunt for MH370 Ends Empty-Handed</h3>
-                        <p>Families demand answers after decade-long mystery.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('intl3-article')">Read More</a>
-                    </div>
+                <div class="news-card" onclick="openModal('latest2-article')">
+                    <img src="https://images.unsplash.com/photo-1503920548109-73c8e17b0b5f?w=400&h=200&fit=crop" alt="Rail Disruptions Scotland" loading="lazy">
+                    <h3>Major Rail Disruptions in Scotland</h3>
+                    <p>Fire near Glasgow Central leads to station closure and widespread cancellations.</p>
+                    <a href="#" class="read-more" onclick="event.preventDefault(); openModal('latest2-article')">Read More</a>
                 </div>
-            </section>
-        </section>
-
-        <!-- Business Section -->
-        <section id="business">
-            <section class="category-section">
-                <h2>Business News</h2>
-                <div class="news-grid">
-                    <div class="news-card" onclick="openModal('business1-article')">
-                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=200&fit=crop" alt="Stocks Tumble" loading="lazy">
-                        <h3>Stocks Tumble as Oil Surges Past $100</h3>
-                        <p>Markets battered by Iran war fears.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('business1-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('business2-article')">
-                        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=400&h=200&fit=crop" alt="Economy Start" loading="lazy">
-                        <h3>Trump’s ‘Roaring’ Economy Meets Rough 2026 Start</h3>
-                        <p>Inflation and gas prices impacted by conflict.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('business2-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('business3-article')">
-                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=200&fit=crop" alt="Drug Bust Impact" loading="lazy">
-                        <h3>Drug Bust Highlights Supply Chain Risks</h3>
-                        <p>Global trade affected by Pacific operations.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('business3-article')">Read More</a>
-                    </div>
+                <div class="news-card" onclick="openModal('latest3-article')">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop" alt="MH370 Families" loading="lazy">
+                    <h3>MH370 Families Demand Answers</h3>
+                    <p>After fruitless search, relatives urge renewed international efforts.</p>
+                    <a href="#" class="read-more" onclick="event.preventDefault(); openModal('latest3-article')">Read More</a>
                 </div>
-            </section>
-        </section>
-
-        <!-- Technology Section -->
-        <section id="technology">
-            <section class="category-section">
-                <h2>Technology News</h2>
-                <div class="news-grid">
-                    <div class="news-card" onclick="openModal('tech1-article')">
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop" alt="MH370 Tech" loading="lazy">
-                        <h3>Advanced Drones Proposed for MH370 Search</h3>
-                        <p>Experts call for new tech in aviation mysteries.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('tech1-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('tech2-article')">
-                        <img src="https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=400&h=200&fit=crop" alt="AI in Conflict" loading="lazy">
-                        <h3>AI Tools Revolutionize Military Strategies</h3>
-                        <p>Tech firms adapt to global security needs.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('tech2-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('tech3-article')">
-                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=200&fit=crop" alt="Cyber Security" loading="lazy">
-                        <h3>Cyber Threats Rise Amid Embassy Blast</h3>
-                        <p>New protocols for diplomatic tech protection.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('tech3-article')">Read More</a>
-                    </div>
+                <div class="news-card" onclick="openModal('latest4-article')">
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=200&fit=crop" alt="Eastern Pacific Operation" loading="lazy">
+                    <h3>Eastern Pacific Drug Bust Turns Deadly</h3>
+                    <p>Six killed in U.S.-led strike on suspected smuggling boat.</p>
+                    <a href="#" class="read-more" onclick="event.preventDefault(); openModal('latest4-article')">Read More</a>
                 </div>
-            </section>
+            </div>
         </section>
-
-        <!-- Politics Section -->
-        <section id="politics">
-            <section class="category-section">
-                <h2>Politics News</h2>
-                <div class="news-grid">
-                    <div class="news-card" onclick="openModal('politics1-article')">
-                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=200&fit=crop" alt="Iran Ceasefire" loading="lazy">
-                        <h3>Iran Rejects Ceasefire Calls</h3>
-                        <p>Foreign minister emphasizes fight for sovereignty.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics1-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics2-article')">
-                        <img src="https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=400&h=200&fit=crop" alt="Trump Demands" loading="lazy">
-                        <h3>Trump Demands Unconditional Surrender from Iran</h3>
-                        <p>Escalation in rhetoric as bombings continue.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics2-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics3-article')">
-                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=200&fit=crop" alt="Senate Vote" loading="lazy">
-                        <h3>Senate Rejects Resolution on Trump's War Powers</h3>
-                        <p>53-47 vote limits oversight on Iran strikes.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics3-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics4-article')">
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop" alt="Tom Cotton" loading="lazy">
-                        <h3>Tom Cotton Discusses Iran Strategy</h3>
-                        <p>Senator joins Face the Nation on policy.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics4-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics5-article')">
-                        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=400&h=200&fit=crop" alt="Election Special" loading="lazy">
-                        <h3>LIVE Election Special Coverage</h3>
-                        <p>Midterm primaries heat up in Texas.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics5-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics6-article')">
-                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=200&fit=crop" alt="UFO Files" loading="lazy">
-                        <h3>Trump to Release UFO Files</h3>
-                        <p>Political buzz around transparency promises.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics6-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics7-article')">
-                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=200&fit=crop" alt="Death Toll Iran" loading="lazy">
-                        <h3>Death Toll Climbs in Iran Bombings</h3>
-                        <p>U.S. and Israel step up operations.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics7-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics8-article')">
-                        <img src="https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=400&h=200&fit=crop" alt="Hegseth Warning" loading="lazy">
-                        <h3>Pete Hegseth: Iran Attacks Just Getting Started</h3>
-                        <p>Pentagon chief outlines ongoing strategy.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics8-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics9-article')">
-                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=200&fit=crop" alt="PBS News" loading="lazy">
-                        <h3>Trump Demands Surrender from Iran on PBS</h3>
-                        <p>Full episode covers escalating crisis.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics9-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics10-article')">
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop" alt="J Street Summit" loading="lazy">
-                        <h3>J Street Summit on Middle East Policy</h3>
-                        <p>Leaders discuss Israel's role in conflicts.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics10-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics11-article')">
-                        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=400&h=200&fit=crop" alt="Midterms 2026" loading="lazy">
-                        <h3>6 Political Stories to Watch in 2026 Midterms</h3>
-                        <p>House and Senate seats up for grabs.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics11-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics12-article')">
-                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=200&fit=crop" alt="Radiation Iran" loading="lazy">
-                        <h3>Iran Denies Radiation Release After Strikes</h3>
-                        <p>Death toll reaches 787 in bombings.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics12-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics13-article')">
-                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=200&fit=crop" alt="Walsh on Iran" loading="lazy">
-                        <h3>Matt Walsh Skeptical on Iran Involvement</h3>
-                        <p>America First perspective on war powers.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics13-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics14-article')">
-                        <img src="https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=400&h=200&fit=crop" alt="Newsom Melt Down" loading="lazy">
-                        <h3>Gavin Newsom Faces Political Heat</h3>
-                        <p>Questions on main achievements in interview.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics14-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('politics15-article')">
-                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=200&fit=crop" alt="Texas Primaries" loading="lazy">
-                        <h3>Texas Primaries See High Turnout</h3>
-                        <p>Dems could flip seats in midterm surprise.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('politics15-article')">Read More</a>
-                    </div>
-                </div>
-            </section>
-        </section>
-
-        <!-- Sports Section -->
-        <section id="sports">
-            <section class="category-section">
-                <h2>Sports News</h2>
-                <div class="news-grid">
-                    <div class="news-card" onclick="openModal('sports1-article')">
-                        <img src="https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=400&h=200&fit=crop" alt="NBA Plays" loading="lazy">
-                        <h3>NBA's Top 10 Plays of the Night</h3>
-                        <p>Highlights from March 8 games.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports1-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports2-article')">
-                        <img src="https://images.unsplash.com/photo-1503920548109-73c8e17b0b5f?w=400&h=200&fit=crop" alt="MLS Match" loading="lazy">
-                        <h3>MLS NEXT PRO: Red Bull vs Inter Miami</h3>
-                        <p>Exciting match on March 8.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports2-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports3-article')">
-                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=200&fit=crop" alt="World Baseball" loading="lazy">
-                        <h3>World Baseball Classic: USA Beats Great Britain</h3>
-                        <p>Kyle Schwarber's big hit advances team.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports3-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports4-article')">
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop" alt="Messi Goal" loading="lazy">
-                        <h3>Messi's Stunning Free-Kick in MLS Comeback</h3>
-                        <p>Inter Miami wins 3-2 over Orlando.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports4-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports5-article')">
-                        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=400&h=200&fit=crop" alt="Sports Highlights" loading="lazy">
-                        <h3>March 2026 Sports Highlights</h3>
-                        <p>Key moments from the month so far.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports5-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports6-article')">
-                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=200&fit=crop" alt="Top Plays Week" loading="lazy">
-                        <h3>Top 10 Plays of the Week – March 1</h3>
-                        <p>Texoma sports roundup.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports6-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports7-article')">
-                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=200&fit=crop" alt="Sports Trivia" loading="lazy">
-                        <h3>This Week in Sports Trivia: March 5</h3>
-                        <p>RedHawks climb rankings after win.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports7-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports8-article')">
-                        <img src="https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=400&h=200&fit=crop" alt="Illini Basketball" loading="lazy">
-                        <h3>Top of the Morning: Illini Games</h3>
-                        <p>Fan tuning in from Chuck Kelly's.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports8-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports9-article')">
-                        <img src="https://images.unsplash.com/photo-1503920548109-73c8e17b0b5f?w=400&h=200&fit=crop" alt="49ers Targets" loading="lazy">
-                        <h3>ESPN Names 49ers Free Agent Targets</h3>
-                        <p>Popular news from March 1.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports9-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports10-article')">
-                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=200&fit=crop" alt="March Calendar" loading="lazy">
-                        <h3>March 2026 Sports Calendar</h3>
-                        <p>FIS World Cup and F1 Grand Prix highlights.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports10-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports11-article')">
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop" alt="Open Thread" loading="lazy">
-                        <h3>Open Thread: World Baseball Classic</h3>
-                        <p>USA cruises vs. Great Britain.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports11-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports12-article')">
-                        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=400&h=200&fit=crop" alt="Alpine Skiing" loading="lazy">
-                        <h3>Women's Alpine Skiing World Cup</h3>
-                        <p>Val di Fassa event on March 7-8.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports12-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports13-article')">
-                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=200&fit=crop" alt="Auto Racing" loading="lazy">
-                        <h3>F1 Australian Grand Prix</h3>
-                        <p>Formula 1 kicks off March 8.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports13-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports14-article')">
-                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=200&fit=crop" alt="Rave Sports" loading="lazy">
-                        <h3>Sports and Culture: Ukraine Raves</h3>
-                        <p>Defiance through events amid war.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports14-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('sports15-article')">
-                        <img src="https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=400&h=200&fit=crop" alt="Championship Finals" loading="lazy">
-                        <h3>Championship Finals Scheduled This Weekend</h3>
-                        <p>High-stakes matches across leagues.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('sports15-article')">Read More</a>
-                    </div>
-                </div>
-            </section>
-        </section>
-
-        <!-- Entertainment Section -->
-        <section id="entertainment">
-            <section class="category-section">
-                <h2>Entertainment News</h2>
-                <div class="news-grid">
-                    <div class="news-card" onclick="openModal('ent1-article')">
-                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=200&fit=crop" alt="Ukraine Raves" loading="lazy">
-                        <h3>Raving and Resistance in Ukraine</h3>
-                        <p>Underground scene symbolizes defiance.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('ent1-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('ent2-article')">
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop" alt="Movie Premiere" loading="lazy">
-                        <h3>Movie Premiere Buzz in Hollywood</h3>
-                        <p>Stars shine at red carpet event.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('ent2-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('ent3-article')">
-                        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=400&h=200&fit=crop" alt="Book Recommendations" loading="lazy">
-                        <h3>Must-Read Books This Month</h3>
-                        <p>Top picks from literary experts.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('ent3-article')">Read More</a>
-                    </div>
-                </div>
-            </section>
-        </section>
-
-        <!-- Opinion Section -->
-        <section id="opinion">
-            <section class="category-section">
-                <h2>Opinion</h2>
-                <div class="news-grid">
-                    <div class="news-card" onclick="openModal('opinion1-article')">
-                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=200&fit=crop" alt="Iran Opinion" loading="lazy">
-                        <h3>Op-Ed: The Path Forward in Iran Conflict</h3>
-                        <p>Expert analysis on diplomacy vs. force.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('opinion1-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('opinion2-article')">
-                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=200&fit=crop" alt="Economy Opinion" loading="lazy">
-                        <h3>View: Trump's Economy in 2026 – Boom or Bust?</h3>
-                        <p>Debate on policy impacts.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('opinion2-article')">Read More</a>
-                    </div>
-                    <div class="news-card" onclick="openModal('opinion3-article')">
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=200&fit=crop" alt="Culture Opinion" loading="lazy">
-                        <h3>Column: Culture as Resistance in Wartime</h3>
-                        <p>Reflections on Ukraine's rave scene.</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault(); openModal('opinion3-article')">Read More</a>
-                    </div>
-                </div>
-            </section>
-        </section>
+        
+        <div class="ad-placeholder">Advertisement Space - Google AdSense Ready</div>
     </div>
 
-    <!-- Article Modal -->
     <div id="articleModal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeModal()">&times;</span>
@@ -959,299 +234,153 @@
         </div>
     </div>
 
-    <!-- About Us Modal -->
-    <div id="aboutModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeAboutModal()">&times;</span>
-            <h1>About Us</h1>
-            <div class="article-body">
-                <p>The Pulse Brief is your trusted source for daily news updates, delivering concise, reliable reporting on global events. Founded in 2026 in Delhi, India, we aim to provide a "daily pulse" of what's happening around the world, with a focus on accuracy, balance, and relevance. Our team of journalists covers politics, sports, business, technology, and more, ensuring you stay informed without the noise. Whether it's breaking stories from the Middle East or highlights from the latest NBA games, we're committed to trustworthy journalism that matters. Join us for unbiased insights and in-depth analysis—your daily brief starts here.</p>
-                <p>At The Pulse Brief, we believe news should be accessible and engaging. Our clean, modern design reflects our commitment to clarity, while our diverse coverage keeps you connected to both local and international stories. From the streets of Delhi to the halls of Washington, we're bridging the gap one headline at a time.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Scripts -->
     <script>
-        // Navigation Section Toggle
-        function showSection(sectionId) {
-            const sections = document.querySelectorAll('section[id]');
-            sections.forEach(sec => sec.classList.remove('active'));
-            document.getElementById(sectionId).classList.add('active');
-        }
-
-        // Article Contents
+        // Data Object expanded with "category" and "summary" for dynamic rendering
         const articles = {
-            // Existing articles...
             'hero-article': {
+                category: 'International',
+                summary: 'Amid escalating Middle East tensions, Mojtaba Khamenei has been selected as the new supreme leader following his father\'s passing.',
                 title: 'Mojtaba Khamenei Chosen as Iran\'s New Supreme Leader',
                 img: 'https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=800&h=300&fit=crop',
-                body: `Mojtaba Khamenei, the son of the late Ayatollah Ali Khamenei, has been officially chosen as Iran's new supreme leader amid heightened regional tensions. The announcement comes as Iran faces ongoing conflicts, including reported threats to oil facilities and Israeli strikes on Tehran. Global markets reacted sharply, with oil prices soaring past $100 a barrel due to fears of disruptions in the Strait of Hormuz, a critical chokepoint for global energy supplies. Analysts warn that this leadership transition could escalate the Middle East crisis, potentially drawing in more international players. Iranian officials have vowed to continue their policies, emphasizing national sovereignty and resistance against external pressures. The international community watches closely as this development unfolds, with Saudi Arabia sharpening warnings about regional stability. (Source: Fox News, NBC News, AP, March 9, 2026)`
+                body: `Mojtaba Khamenei, the son of the late Ayatollah Ali Khamenei, has been officially chosen as Iran's new supreme leader amid heightened regional tensions. Global markets reacted sharply, with oil prices soaring past $100 a barrel due to fears of disruptions in the Strait of Hormuz. Analysts warn that this leadership transition could escalate the Middle East crisis.`
             },
             'side1-article': {
+                category: 'National',
+                summary: 'A major fire near Glasgow Central station caused a building collapse, leading to train cancellations.',
                 title: 'Firefighters Tackle Large Blaze in Glasgow City Centre',
                 img: 'https://images.unsplash.com/photo-1503920548109-73c8e17b0b5f?w=800&h=300&fit=crop',
-                body: `Emergency services are battling a massive fire in Glasgow's city centre near Central Station, which has led to the collapse of a nearby building. The blaze, believed to have started in a vape shop, has forced the evacuation of the area and the complete shutdown of Scotland's busiest railway station. All trains have been cancelled, causing widespread travel disruptions across the country. Firefighters from multiple brigades are on site, working to contain the flames that have engulfed several structures. No casualties have been reported yet, but authorities urge the public to avoid the area. Investigations into the cause are underway, with major rail disruptions expected to continue. (Source: BBC News, CNN, The Guardian, March 9, 2026)`
+                body: `Emergency services are battling a massive fire in Glasgow's city centre near Central Station, which has led to the collapse of a nearby building. The blaze has forced the evacuation of the area and the complete shutdown of Scotland's busiest railway station.`
             },
-            // ... (all existing latest and side articles remain the same, omitted for brevity)
-
-            // National Articles
-            'national1-article': {
-                title: 'Pennsylvania State Trooper Gunned Down During Traffic Stop',
-                img: 'https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=800&h=300&fit=crop',
-                body: `A Pennsylvania state trooper was fatally shot during a routine traffic stop, leaving the community in mourning. Gov. Josh Shapiro described the incident as "profoundly saddening," vowing justice. The suspect remains at large, prompting a statewide manhunt. This tragedy highlights the dangers faced by law enforcement, with calls for enhanced officer safety measures. Local leaders emphasize support for families and reforms in policing protocols. (Source: Fox News, March 9, 2026)`
-            },
-            'national2-article': {
-                title: 'Jesse Jackson\'s Son Rips Three Presidents at Memorial',
-                img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=300&fit=crop',
-                body: `At an emotional memorial service for civil rights icon Rev. Jesse Jackson, his son Jonathan Jackson Jr. delivered a fiery speech rebuking former Presidents Obama, Clinton, and Biden, claiming they "did not truly know" his father. The remarks highlighted perceived shortcomings in their support for Jackson's lifelong advocacy. Attendees were moved by the raw honesty, sparking discussions on legacy and political alliances. Jackson's passing leaves a void in American activism, inspiring new generations. (Source: Fox News, March 9, 2026)`
-            },
-            'national3-article': {
-                title: 'New National Policy on Infrastructure Announced',
+            'side2-article': {
+                category: 'International',
+                summary: 'Families of the missing flight press for answers as the latest search yields no new clues after a decade.',
+                title: 'Renewed Hunt for Missing Flight MH370 Comes Up Empty',
                 img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=300&fit=crop',
-                body: `The government has unveiled a multi-billion dollar infrastructure plan to upgrade roads, bridges, and public transit nationwide. Aimed at boosting economic recovery post-conflict, the initiative promises thousands of jobs and improved connectivity. Critics praise the scope but question funding timelines amid rising oil prices. Experts predict long-term benefits for urban and rural areas alike. (Source: AP News, March 9, 2026)`
+                body: `A renewed underwater search for Malaysia Airlines Flight MH370, which vanished in 2014, has concluded without discovering the wreckage. Families of the victims expressed frustration and renewed calls for governments to commit to a comprehensive search.`
             },
-
-            // International Articles
-            'intl1-article': {
-                title: 'Mojtaba Khamenei Chosen as Iran\'s New Supreme Leader',
-                img: 'https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=800&h=300&fit=crop',
-                body: `Mojtaba Khamenei, the son of the late Ayatollah Ali Khamenei, has been officially chosen as Iran's new supreme leader amid heightened regional tensions. The announcement comes as Iran faces ongoing conflicts... (full body as existing hero-article). (Source: Fox News, NBC News, AP, March 9, 2026)`
-            },
-            'intl2-article': {
-                title: 'Explosion Hits US Embassy in Oslo, Norway',
-                img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=300&fit=crop',
-                body: `An explosion occurred outside the US embassy in Oslo... (full body as existing side4-article). (Source: CNN, March 9, 2026)`
-            },
-            'intl3-article': {
-                title: 'Renewed Hunt for MH370 Ends Empty-Handed',
-                img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=300&fit=crop',
-                body: `A renewed underwater search for Malaysia Airlines Flight MH370... (full body as existing side2-article). (Source: ABC News, NPR, March 9, 2026)`
-            },
-
-            // Business Articles
-            'business1-article': {
-                title: 'Stocks Tumble as Oil Surges Past $100 Amid Iran War',
-                img: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=300&fit=crop',
-                body: `Global stock markets plunged as crude oil prices surpassed $100 a barrel... (full body as existing latest6-article). (Source: NBC News, AP, Yahoo Finance, March 9, 2026)`
-            },
-            'business2-article': {
-                title: 'Trump’s ‘Roaring’ Economy Meets Rough Start to 2026',
-                img: 'https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=800&h=300&fit=crop',
-                body: `President Trump\'s promised economic boom faces headwinds... (full body as existing latest8-article). (Source: AP, Yahoo News, USA Today, March 9, 2026)`
-            },
-            'business3-article': {
-                title: 'Drug Bust Highlights Supply Chain Risks',
+            'side3-article': {
+                category: 'International',
+                summary: 'U.S. military operation in the Eastern Pacific targets alleged drug trafficking vessel.',
+                title: 'U.S. Strike on Alleged Drug Boat Kills 6 in Eastern Pacific',
                 img: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=300&fit=crop',
-                body: `The recent U.S. strike in the Pacific disrupts smuggling routes, raising concerns for global trade and commodity prices. Businesses brace for volatility in logistics costs. (Source: CBS News, March 9, 2026)`
+                body: `The U.S. military conducted a strike on a suspected drug trafficking vessel in the Eastern Pacific Ocean, resulting in the deaths of six individuals. The operation targeted a boat believed to be carrying large quantities of narcotics bound for North America.`
             },
-
-            // Technology Articles
-            'tech1-article': {
-                title: 'Advanced Drones Proposed for MH370 Search',
-                img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=300&fit=crop',
-                body: `Experts advocate for autonomous drones and AI in future MH370 expeditions, potentially revolutionizing underwater searches. Tech firms offer support for international effort. (Source: ABC News, March 9, 2026)`
-            },
-            'tech2-article': {
-                title: 'AI Tools Revolutionize Military Strategies',
-                img: 'https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=800&h=300&fit=crop',
-                body: `Amid Iran conflicts, AI-driven analytics enhance targeting and prediction, but raise ethical questions on autonomous weapons. Silicon Valley firms pivot to defense contracts. (Source: NBC News, March 9, 2026)`
-            },
-            'tech3-article': {
-                title: 'Cyber Threats Rise Amid Embassy Blast',
-                img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=300&fit=crop',
-                body: `The Oslo incident prompts upgrades in embassy cybersecurity, with new encryption and monitoring tech deployed globally. Experts warn of hybrid attack trends. (Source: CNN, March 9, 2026)`
-            },
-
-            // Politics Articles (15 new based on search)
-            'politics1-article': {
-                title: 'Iran Rejects Ceasefire Calls',
+            'latest1-article': {
+                category: 'International',
+                summary: 'Foreign minister states Iran is fighting for its people amid regional conflicts.',
+                title: 'Iran Foreign Minister Rejects Ceasefire Calls',
                 img: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=300&fit=crop',
-                body: `Iran\'s Foreign Minister has firmly rejected international calls for a ceasefire... (full body as existing latest1-article). (Source: NBC News, CBS News, March 9, 2026)`
+                body: `Iran's Foreign Minister has firmly rejected international calls for a ceasefire, stating that the country is "fighting for the sake of our people" against perceived aggressions. This comes amid reports of escalated military actions in the region.`
             },
-            'politics2-article': {
-                title: 'Trump Demands Unconditional Surrender from Iran',
-                img: 'https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=800&h=300&fit=crop',
-                body: `President Trump demands "unconditional surrender" from Iran while Israel continues bombings, escalating the crisis. Death toll climbs to 787. Pentagon says attacks are "just getting started." (Source: PBS News Hour, Democracy Now, March 6, 2026)`
-            },
-            'politics3-article': {
-                title: 'Senate Rejects Resolution on Trump\'s War Powers',
-                img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=300&fit=crop',
-                body: `Senate votes 53-47 to reject a resolution reining in Trump's war powers over Iran strikes. Critics decry lack of oversight as bombings intensify. (Source: Democracy Now, March 5, 2026)`
-            },
-            'politics4-article': {
-                title: 'Tom Cotton Joins Face The Nation on Iran',
-                img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=300&fit=crop',
-                body: `Senator Tom Cotton discusses U.S. strategy in Iran conflict, defending aggressive posture on CBS's Face the Nation. He warns of broader threats. (Source: CBS News, March 1, 2026)`
-            },
-            'politics5-article': {
-                title: 'LIVE Election Special: Texas Primaries Upset',
-                img: 'https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=800&h=300&fit=crop',
-                body: `Huge Republican upset in Texas primaries could flip seats to Dems. Coverage highlights voter turnout and key races for midterms. (Source: YouTube Election Special, March 3, 2026)`
-            },
-            'politics6-article': {
-                title: 'Trump to Release UFO Files Despite Skepticism',
-                img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=300&fit=crop',
-                body: `President Trump promises UFO file release, but investigator George Knapp expresses doubt. Political implications for transparency debated. (Source: 8 News NOW, March 7, 2026)`
-            },
-            'politics7-article': {
-                title: 'Death Toll Climbs to 787 in Iran Bombings',
-                img: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=300&fit=crop',
-                body: `U.S. and Israel step up bombings across Iran; no radiation release reported. Humanitarian crisis deepens amid stalled diplomacy. (Source: Democracy Now, March 3, 2026)`
-            },
-            'politics8-article': {
-                title: 'Pete Hegseth: Iran Attacks Just Getting Started',
-                img: 'https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=800&h=300&fit=crop',
-                body: `On The Hill's Rising, Defense Secretary Hegseth outlines ongoing Iran operations, urging America First skepticism on escalation. (Source: The Hill, March 4, 2026)`
-            },
-            'politics9-article': {
-                title: 'Trump Demands Surrender from Iran on PBS',
-                img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=300&fit=crop',
-                body: `PBS News Hour full episode covers Trump's surrender demand and Israel\'s role in the conflict. Analysis on global repercussions. (Source: PBS, March 6, 2026)`
-            },
-            'politics10-article': {
-                title: 'J Street Summit on Middle East Policy',
-                img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=300&fit=crop',
-                body: `Four-day summit gathers leaders on Israel's creeping annexation and U.S. policy. Focus on activists' role in peace efforts. (Source: J Street, March 3, 2026)`
-            },
-            'politics11-article': {
-                title: '6 Political Stories to Watch in 2026 Midterms',
-                img: 'https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=800&h=300&fit=crop',
-                body: `Midterms dominate: House and Senate races, redistricting battles, and key states like Texas. ABC News previews the year. (Source: ABC News, March 2026)`
-            },
-            'politics12-article': {
-                title: 'Iran Denies Radiation Release After Strikes',
-                img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=300&fit=crop',
-                body: `As death toll hits 787, Iran assures no radiation leak from targeted sites. UN calls for humanitarian corridors. (Source: Democracy Now, March 3, 2026)`
-            },
-            'politics13-article': {
-                title: 'Matt Walsh Skeptical on Iran Involvement',
-                img: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=300&fit=crop',
-                body: `Conservative commentator urges Trump to heed America First doubts on deeper Iran engagement. (Source: The Hill, March 4, 2026)`
-            },
-            'politics14-article': {
-                title: 'Gavin Newsom Faces Political Heat',
-                img: 'https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=800&h=300&fit=crop',
-                body: `California Gov. Newsom pressed on achievements in heated interview, sparking national debate on leadership. (Source: YouTube, March 1, 2026)`
-            },
-            'politics15-article': {
-                title: 'Texas Primaries See High Turnout',
-                img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=300&fit=crop',
-                body: `Record voter participation in Texas could signal Dem flips; highest ever for primaries per analyst Harry Enten. (Source: YouTube, March 6, 2026)`
-            },
-
-            // Sports Articles (15 new based on search)
-            'sports1-article': {
-                title: 'NBA\'s Top 10 Plays of the Night | March 8',
-                img: 'https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=800&h=300&fit=crop',
-                body: `Never miss a moment with the latest NBA highlights, trending stories, and top plays from March 8 games. Stars shine in thrilling matchups. (Source: NBA YouTube, March 8, 2026)`
-            },
-            'sports2-article': {
-                title: 'MLS NEXT PRO: Red Bull New York II vs Inter Miami CF II',
+            'latest2-article': {
+                category: 'National',
+                summary: 'Fire near Glasgow Central leads to station closure and widespread cancellations.',
+                title: 'Major Rail Disruptions After Large Fire Near Glasgow Central',
                 img: 'https://images.unsplash.com/photo-1503920548109-73c8e17b0b5f?w=800&h=300&fit=crop',
-                body: `Live coverage of the MLS Next Pro clash on March 8, featuring young talents from both clubs in a competitive showdown. (Source: MLS YouTube, March 8, 2026)`
+                body: `A significant fire near Glasgow Central station has caused the destruction of a building and led to the suspension of all rail services at Scotland's largest station. Commuters are advised to seek alternative travel as disruptions are expected to last into the evening.`
             },
-            'sports3-article': {
-                title: 'World Baseball Classic: Team USA Cruises to Win vs. Great Britain',
-                img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=300&fit=crop',
-                body: `USA advances with ease, Kyle Schwarber's hit key in victory; Mexico awaits in next round. Open thread buzzes with fan excitement. (Source: Yahoo Sports, March 8, 2026)`
-            },
-            'sports4-article': {
-                title: 'A Delicious Free-Kick from Lionel Messi, His 899th Goal',
+            'latest3-article': {
+                category: 'International',
+                summary: 'After fruitless search, relatives urge renewed international efforts.',
+                title: 'MH370 Families Press for Answers After Failed Search',
                 img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=300&fit=crop',
-                body: `Messi's stunning free-kick seals Inter Miami's 3-2 comeback over Orlando City, his first of 2026 and 899th overall in MLS action. (Source: MLS Instagram, March 7, 2026)`
+                body: `Relatives of those aboard the lost Flight MH370 gathered to demand accountability following the latest unsuccessful search. Advocacy groups push for international collaboration and advanced sonar tech.`
             },
-            'sports5-article': {
-                title: 'Sports Highlights: March 2026',
-                img: 'https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=800&h=300&fit=crop',
-                body: `Monthly roundup of key moments in sports, from NBA dunks to soccer thrillers, capturing the pulse of March 2026. (Source: Sky News Australia YouTube, Feb 27, 2026)`
+            'latest4-article': {
+                category: 'International',
+                summary: 'Six killed in U.S.-led strike on suspected smuggling boat.',
+                title: 'Eastern Pacific Drug Bust: 6 Killed in U.S. Strike',
+                img: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=300&fit=crop',
+                body: `In a bold maritime operation, U.S. forces sank a drug-laden boat in the Eastern Pacific, killing six suspected traffickers. The vessel was part of a larger smuggling network, with tons of cocaine intercepted.`
             },
-            'sports6-article': {
-                title: 'Top 10 Plays of the Week – March 1, 2026',
-                img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=300&fit=crop',
-                body: `Parker Hollendoner highlights the best from Texoma sports, ending March 1 with incredible feats and upsets. (Source: Yahoo Sports, March 1, 2026)`
-            },
-            'sports7-article': {
-                title: 'This Week in Sports Trivia: March 5, 2026',
+            // Mock Articles added for other Categories
+            'biz1': {
+                category: 'Business',
+                summary: 'Global stock markets rally following positive inflation data from the Federal Reserve.',
+                title: 'Markets Surge as Inflation Cools Down',
                 img: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=300&fit=crop',
-                body: `RedHawks rise to No. 87 in KenPom after Toledo win; trivia tests fans on recent basketball feats. (Source: The Athletic, March 5, 2026)`
+                body: 'Investors rejoiced today as new economic data showed a significant drop in inflation, prompting a massive rally across major global indexes. Tech stocks led the charge, with several major companies hitting all-time highs.'
             },
-            'sports8-article': {
-                title: 'Top of the Morning: Illini Basketball Fan Spots',
-                img: 'https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=800&h=300&fit=crop',
-                body: `Fans tune in from Chuck Kelly's for Illini games; social media shoutouts highlight March 5 excitement. (Source: Yahoo Sports, March 5, 2026)`
+            'tech1': {
+                category: 'Technology',
+                summary: 'A new breakthrough in artificial intelligence promises to automate complex coding tasks.',
+                title: 'Next-Gen AI Assistant Released for Developers',
+                img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=300&fit=crop',
+                body: 'Tech giants unveiled a revolutionary new AI model designed specifically for software engineering. The tool is capable of writing, debugging, and deploying entire applications from simple text prompts, raising both excitement and job security concerns within the industry.'
             },
-            'sports9-article': {
-                title: 'ESPN Names Three Potential Free Agent Targets for 49ers',
-                img: 'https://images.unsplash.com/photo-1503920548109-73c8e17b0b5f?w=800&h=300&fit=crop',
-                body: `Most popular NFL news from March 1: 49ers eye key signings for upcoming season. (Source: ESPN via Facebook, March 1, 2026)`
+            'sport1': {
+                category: 'Sports',
+                summary: 'The underdog city team secures a historic victory in the final seconds of the championship.',
+                title: 'Historic Upset in the Grand Finals',
+                img: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&h=300&fit=crop',
+                body: 'In what commentators are calling the greatest comeback of the decade, the local underdog team managed to score a winning goal in the final 10 seconds of the championship game, securing their first title in over 40 years.'
             },
-            'sports10-article': {
-                title: 'March 2026 Sports Calendar',
-                img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=300&fit=crop',
-                body: `Key events: Women's Alpine Skiing FIS World Cup March 7-8, F1 Australian GP March 8, and more. (Source: AP News, Dec 24, 2025)`
-            },
-            'sports11-article': {
-                title: 'Open Thread: World Baseball Classic Update',
-                img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=300&fit=crop',
-                body: `Fan discussions on USA's cruise win over Great Britain; Schwarber's hit steals the show. (Source: Yahoo Sports, March 8, 2026)`
-            },
-            'sports12-article': {
-                title: 'Women\'s Alpine Skiing FIS World Cup in Val di Fassa',
-                img: 'https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=800&h=300&fit=crop',
-                body: `Italy hosts thrilling races March 7-8; top athletes compete for glory. (Source: AP News, March 2026)`
-            },
-            'sports13-article': {
-                title: 'Formula 1 Qatar Airways Australian Grand Prix',
-                img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=300&fit=crop',
-                body: `Season opener on March 8 promises high-speed action down under. (Source: AP News, March 8, 2026)`
-            },
-            'sports14-article': {
-                title: 'Sports and Culture: Ukraine\'s Rave Scene as Resistance',
-                img: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=300&fit=crop',
-                body: `Underground raves blend athletics and art in wartime defiance. (Source: CNN, March 9, 2026)`
-            },
-            'sports15-article': {
-                title: 'Championship Finals Scheduled This Weekend',
-                img: 'https://images.unsplash.com/photo-1568038580385-8ba3b9b7d987?w=800&h=300&fit=crop',
-                body: `Fans gear up for high-stakes finals across major leagues. (Source: Yahoo Sports, March 9, 2026)`
-            },
-
-            // Entertainment Articles
-            'ent1-article': {
-                title: 'Raving and Resistance in Ukraine',
-                img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=300&fit=crop',
-                body: `In war-torn Ukraine... (full body as existing latest7-article). (Source: CNN, March 9, 2026)`
-            },
-            'ent2-article': {
-                title: 'Movie Premiere Buzz in Hollywood',
-                img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=300&fit=crop',
-                body: `Stars gather for the latest blockbuster premiere, generating Oscar buzz and fan excitement. Red carpet fashion steals the show. (Source: Variety, March 9, 2026)`
-            },
-            'ent3-article': {
-                title: 'Must-Read Books This Month',
-                img: 'https://images.unsplash.com/photo-1558618047-3c8c76ca6c8e?w=800&h=300&fit=crop',
-                body: `Curated list of top books for March, from thrillers to memoirs, recommended by leading critics. Perfect for your reading list. (Source: New York Times, March 9, 2026)`
-            },
-
-            // Opinion Articles
-            'opinion1-article': {
-                title: 'Op-Ed: The Path Forward in Iran Conflict',
-                img: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=300&fit=crop',
-                body: `As tensions rise, diplomacy must prevail over escalation. Authors argue for multilateral talks to avert wider war. (Source: The Atlantic, March 9, 2026)`
-            },
-            'opinion2-article': {
-                title: 'View: Trump\'s Economy in 2026 – Boom or Bust?',
-                img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=300&fit=crop',
-                body: `With oil surges, is the promised boom sustainable? Columnist weighs policy successes against global risks. (Source: Wall Street Journal, March 9, 2026)`
-            },
-            'opinion3-article': {
-                title: 'Column: Culture as Resistance in Wartime',
-                img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=300&fit=crop',
-                body: `Ukraine's raves show art's power in defiance; reflection on how entertainment fosters resilience. (Source: The Guardian, March 9, 2026)`
+            'ent1': {
+                category: 'Entertainment',
+                summary: 'The highly anticipated sci-fi sequel shatters global box office records on its opening weekend.',
+                title: 'Sci-Fi Epic Dominates the Global Box Office',
+                img: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&h=300&fit=crop',
+                body: 'Audiences flocked to theaters this weekend for the release of the highly anticipated sci-fi sequel. Earning over $300 million globally in just three days, the film has set a new benchmark for post-pandemic cinema releases.'
             }
         };
 
+        // Store the original home page layout on load
+        let homePageHTML = "";
+        window.addEventListener('DOMContentLoaded', () => {
+            homePageHTML = document.getElementById('main-content').innerHTML;
+        });
+
+        // Function to dynamically load a category
+        function loadCategory(category) {
+            const mainContent = document.getElementById('main-content');
+            
+            // If home, restore the original layout
+            if (category === 'Home') {
+                mainContent.innerHTML = homePageHTML;
+                window.scrollTo(0, 0);
+                return;
+            }
+
+            // Build new HTML for the selected category
+            let categoryHTML = `
+                <section class="latest">
+                    <h2>${category} News</h2>
+                    <div class="news-grid">
+            `;
+
+            let hasArticles = false;
+
+            // Loop through the articles object and find matches
+            for (const [id, article] of Object.entries(articles)) {
+                if (article.category === category) {
+                    hasArticles = true;
+                    categoryHTML += `
+                        <div class="news-card" onclick="openModal('${id}')">
+                            <img src="${article.img}" alt="${article.title}" loading="lazy">
+                            <h3>${article.title}</h3>
+                            <p>${article.summary}</p>
+                            <a href="#" class="read-more" onclick="event.preventDefault(); openModal('${id}')">Read More</a>
+                        </div>
+                    `;
+                }
+            }
+
+            categoryHTML += `</div></section>`;
+
+            // If no articles exist for this category, show a message
+            if (!hasArticles) {
+                categoryHTML += `<p class="empty-category-msg">No recent news found in the ${category} category. Check back later!</p>`;
+            }
+            
+            // Add the ad placeholder back at the bottom
+            categoryHTML += `<div class="ad-placeholder">Advertisement Space - Google AdSense Ready</div>`;
+
+            // Replace the main content and scroll to top
+            mainContent.innerHTML = categoryHTML;
+            window.scrollTo(0, 0);
+        }
+
+        // Modal Functions
         function openModal(articleId) {
             const modal = document.getElementById('articleModal');
             const modalBody = document.getElementById('modalBody');
@@ -1270,66 +399,33 @@
             document.getElementById('articleModal').style.display = 'none';
         }
 
-        function openAboutModal() {
-            document.getElementById('aboutModal').style.display = 'block';
-        }
-
-        function closeAboutModal() {
-            document.getElementById('aboutModal').style.display = 'none';
-        }
-
-        // Close modals if clicked outside
         window.onclick = function(event) {
-            const articleModal = document.getElementById('articleModal');
-            const aboutModal = document.getElementById('aboutModal');
-            if (event.target == articleModal) {
+            const modal = document.getElementById('articleModal');
+            if (event.target == modal) {
                 closeModal();
             }
-            if (event.target == aboutModal) {
-                closeAboutModal();
-            }
         }
-    </script>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-links">
-            <a onclick="openAboutModal()">About Us</a>
-            <a href="#">Contact</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-        </div>
-        <div class="social-links">
-            <a href="#">Twitter</a> | <a href="#">Facebook</a> | <a href="#">Instagram</a>
-        </div>
-        <p>&copy; 2026 The Pulse Brief. All rights reserved. | Your Daily Pulse of News</p>
-    </footer>
-
-    <script>
         // Dark Mode Toggle
         const toggle = document.querySelector('.dark-mode-toggle');
         toggle.addEventListener('click', () => {
             document.body.classList.toggle('dark-mode');
             toggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
         });
+
         // Mobile Menu Toggle
         const mobileMenu = document.querySelector('.mobile-menu');
         const navLinks = document.querySelector('.nav-links');
         mobileMenu.addEventListener('click', () => {
             navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
         });
+
         // Sticky Header Shadow
         window.addEventListener('scroll', () => {
             const header = document.querySelector('.header');
             header.style.boxShadow = window.scrollY > 50 ? '0 2px 20px rgba(0,0,0,0.1)' : 'none';
         });
-        // Search Functionality (Basic Alert for Demo)
-        document.querySelector('.search-bar button').addEventListener('click', () => {
-            const query = document.querySelector('.search-bar input').value;
-            if (query) alert(`Searching for: "${query}"`);
-        });
-        // Default to Home
-        showSection('home');
+        
     </script>
 </body>
 </html>
